@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobel Prize Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Elementos decorativos de fundo -->
+    <div class="decorative-elements">
+        <div class="medal-decoration medal-1">🏅</div>
+        <div class="medal-decoration medal-2">⭐</div>
+        <div class="medal-decoration medal-3">🏆</div>
+        <div class="medal-decoration medal-4">✨</div>
+        <div class="medal-decoration medal-5">💫</div>
+        <div class="medal-decoration medal-6">🌟</div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-ornament header-ornament-left">✦</div>
+            <div class="header-ornament header-ornament-right">✦</div>
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-icon">🏆</span>
+                    <span class="title-text">Nobel Prize Explorer</span>
+                </h1>
+                <p class="subtitle">Explore os laureados do Prêmio Nobel desde 1901</p>
+                <div class="header-divider">
+                    <span class="divider-ornament">◆</span>
+                    <span class="divider-line"></span>
+                    <span class="divider-ornament">◆</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="category-filter">
+                    <span class="label-icon">🎯</span>
+                    Categoria:
+                </label>
+                <select id="category-filter" class="filter-select">
+                    <option value="">Todas as Categorias</option>
+                    <option value="phy">⚛️ Física</option>
+                    <option value="che">🧪 Química</option>
+                    <option value="med">🏥 Medicina</option>
+                    <option value="lit">📚 Literatura</option>
+                    <option value="pea">☮️ Paz</option>
+                    <option value="eco">💰 Economia</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="year-filter">
+                    <span class="label-icon">📅</span>
+                    Ano:
+                </label>
+                <input type="number" id="year-filter" class="filter-input" placeholder="Ex: 2023" min="1901" max="2025">
+            </div>
+
+            <div class="filter-group filter-actions">
+                <button id="search-btn" class="btn btn-primary">
+                    <span class="btn-icon">🔍</span>
+                    <span>Buscar</span>
+                </button>
+                <button id="clear-btn" class="btn btn-secondary">
+                    <span class="btn-icon">🔄</span>
+                    <span>Limpar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+                <div class="spinner-inner"></div>
+            </div>
+            <p class="loading-text">Carregando dados<span class="loading-dots"></span></p>
+        </div>
+
+        <!-- Estatísticas -->
+        <section id="stats" class="stats hidden">
+            <div class="stat-card" data-stat="prizes">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">🎖️</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="total-prizes">0</h3>
+                    <p class="stat-label">Prêmios</p>
+                </div>
+            </div>
+            <div class="stat-card" data-stat="laureates">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="total-laureates">0</h3>
+                    <p class="stat-label">Laureados</p>
+                </div>
+            </div>
+            <div class="stat-card" data-stat="countries">
+                <div class="stat-icon-wrapper">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="total-countries">0</h3>
+                    <p class="stat-label">Países</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados -->
+        <section id="results" class="results">
+            <div id="prizes-container" class="prizes-grid"></div>
+        </section>
+
+        <!-- Mensagem de erro -->
+        <div id="error-message" class="error-message hidden">
+            <span class="error-icon">⚠️</span>
+            <div class="error-content">
+                <p id="error-text"></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-ornament">✦ ✦ ✦</div>
+                <p class="footer-text">
+                    Dados fornecidos pela 
+                    <a href="https://www.nobelprize.org" target="_blank" rel="noopener noreferrer">
+                        NobelPrize.org API
+                    </a>
+                </p>
+                <p class="footer-copyright">© 2025 Nobel Prize Explorer</p>
+                <div class="footer-ornament">✦ ✦ ✦</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
